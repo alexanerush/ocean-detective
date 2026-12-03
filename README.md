@@ -498,3 +498,37 @@ ML inference. Generated credentials and session data are not written
 to the repository.
 
 The 200% browser zoom screenshots were captured manually.
+
+## Database Milestone
+
+The PostgreSQL database is implemented and integrated
+with the application.
+
+### Database Documentation
+
+- [Data Dictionary](docs/database/DATA-DICTIONARY.md)
+- [Database Architecture and ER Diagram](backend/README.md#database-architecture)
+- [SQL Migrations](backend/migrations/)
+- [Sequelize Models](backend/src/db/models.ts)
+- [Database Setup](backend/README.md#database-migrations)
+
+### Verified Database Characteristics
+
+| Metric | Value |
+|---|---|
+| DBMS | PostgreSQL 17.5 |
+| Domain tables | 6 |
+| Technical tables | 1 |
+| Foreign key relationships | 5 |
+| Indexes | 19 |
+| Explicit constraints | 30 |
+| Views | 1 |
+| Triggers | 1 |
+| Database functions | 2 |
+| Registered ML models | 1 |
+| Semantic classes | 15 |
+| Local database size | 8179 kB |
+
+The database structure was inspected directly against
+the running local PostgreSQL instance.
+
