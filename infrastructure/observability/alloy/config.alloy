@@ -1,0 +1,35 @@
+discovery.docker "ocean" {
+  host = "unix:///var/run/docker.sock"
+
+  filter {
+    name = "label"
+    values = ["com.docker.compose.project=ocean-detective"]
+  }
+}
+
+discovery.relabel "ocean" {
+  targets = discovery.docker.ocean.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label = "service"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex = "api|ml-worker"
+    action = "keep"
+  }
+}
+
+loki.source.docker "ocean" {
+  host = "unix:///var/run/docker.sock"
+  targets = discovery.relabel.ocean.output
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

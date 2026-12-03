@@ -1,0 +1,26 @@
+groups:
+  - name: ocean-detective
+    rules:
+      - alert: OceanApiDown
+        expr: up{job="ocean-api"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: Ocean Detective API unavailable
+
+      - alert: OceanHighMemory
+        expr: process_resident_memory_bytes{job="ocean-api"} > 536870912
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: API memory usage exceeds 512 MiB
+
+      - alert: OceanHighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) > 0.1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: Elevated HTTP server error rate

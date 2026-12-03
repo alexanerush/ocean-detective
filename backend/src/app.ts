@@ -1,3 +1,4 @@
+import { collectMetrics, exposeMetrics } from './infrastructure/metrics/metrics';
 import swaggerUi from 'swagger-ui-express';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -15,7 +16,9 @@ import { errorHandler,HttpError } from './middleware/errors';
 import { projectRoot } from './services/research';
 import { api } from './routes/api';
 export const app=express();
-app.disable('x-powered-by');app.use(requestLog);app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:env.corsOrigin,credentials:true}));app.use(cookieParser());app.use(express.json({limit:'1mb'}));
+app.disable('x-powered-by');app.use(requestLog);
+app.get('/metrics', exposeMetrics);
+app.use(collectMetrics);app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:env.corsOrigin,credentials:true}));app.use(cookieParser());app.use(express.json({limit:'1mb'}));
 app.use('/results',express.static(path.join(projectRoot,'results')));
 app.get('/',(req,res)=>{res.json({project:'Ocean Detective',message:'Backend API is running'});});
 
