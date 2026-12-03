@@ -84,3 +84,5 @@ results/validation_multispectral_error.png
 /Ocean_Detective_Final.pdf
 /private-uploads/
 /private-analyses/
+
+.env.docker

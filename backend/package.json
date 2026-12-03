@@ -22,6 +22,7 @@
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.0.0",
     "@eslint/js": "^10.0.1",
+    "@types/amqplib": "^0.10.8",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
@@ -42,6 +43,7 @@
   },
   "dependencies": {
     "@prometheus-io/client": "^0.16.1",
+    "amqplib": "^2.4.3",
     "argon2": "^0.45.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -55,6 +57,7 @@
     "pg-hstore": "^2.3.4",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
+    "redis": "^6.4.0",
     "sequelize": "^6.37.8",
     "swagger-ui-express": "^5.0.1",
     "yaml": "^2.9.1"
