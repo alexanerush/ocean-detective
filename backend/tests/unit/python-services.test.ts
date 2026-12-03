@@ -1,0 +1,17 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+const m=vi.hoisted(()=>({run:vi.fn(),read:vi.fn()}));
+vi.mock('node:child_process',()=>({execFile:vi.fn()}));
+vi.mock('node:util',async importOriginal=>({...await importOriginal<typeof import('node:util')>(),promisify:()=>m.run}));
+vi.mock('node:fs/promises',async importOriginal=>({...await importOriginal<typeof import('node:fs/promises')>(),readFile:m.read}));
+vi.mock('../../src/config/env',()=>({env:{python:'python3'}}));
+import {executeInference} from '../../src/services/analysis/inference';
+import {analyzeSample,modelComparison} from '../../src/services/research';
+const summary={valid_pixels:1,classes:Array.from({length:15},(_,i)=>({class_id:i+1,pixel_count:i===0?1:0,mean_confidence:i===0?0.8:null}))};
+beforeEach(()=>{vi.resetAllMocks();m.run.mockResolvedValue({stdout:'done'});m.read.mockResolvedValue(JSON.stringify(summary));});
+it('runs inference with bounded execution and validates summary',async()=>{expect(await executeInference('/input','/output')).toEqual(summary);expect(m.run).toHaveBeenCalledWith('python3',[expect.stringContaining('predict_multiclass.py'),'/input','/output','--confirm-marida'],expect.objectContaining({timeout:60000}));});
+it('maps Python failure',async()=>{m.run.mockRejectedValue(new Error('timeout'));await expect(executeInference('/input','/output')).rejects.toMatchObject({status:422,code:'INFERENCE_FAILED'});});
+it('rejects invalid inference JSON',async()=>{m.read.mockResolvedValue('{}');await expect(executeInference('/input','/output')).rejects.toThrow('Invalid inference summary');});
+it('returns actual parsed sample output',async()=>{expect(await analyzeSample()).toMatchObject({status:'success',analysis:summary,output:'done'});});
+it('releases sample lock after failure',async()=>{m.run.mockRejectedValueOnce(new Error('failed'));await expect(analyzeSample()).rejects.toThrow('failed');await expect(analyzeSample()).resolves.toBeDefined();});
+it('rejects concurrent sample requests',async()=>{let release!:(v:unknown)=>void;m.run.mockImplementationOnce(()=>new Promise(resolve=>{release=resolve;}));const pending=analyzeSample();try{await expect(analyzeSample()).rejects.toMatchObject({status:409});}finally{release({stdout:'done'});await pending;}});
+it('returns parsed comparison results',async()=>{expect(await modelComparison()).toMatchObject({status:'success',results:summary,experiment:{dataset:'MARIDA'}});});

@@ -1,0 +1,13 @@
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { mkdtemp, mkdir, writeFile, stat, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+vi.mock('../../src/services/research',()=>({projectRoot:'/unused'}));
+let root:string;let s:typeof import('../../src/services/analysis/storage');
+beforeAll(async()=>{root=await mkdtemp(path.join(tmpdir(),'od-test-'));vi.stubEnv('ANALYSIS_DIR',path.join(root,'analyses'));s=await import('../../src/services/analysis/storage');});
+afterAll(async()=>{vi.unstubAllEnvs();if(root)await rm(root,{recursive:true,force:true});});
+it('creates isolated storage and unique workspaces',async()=>{await s.ensureAnalysisStorage();expect((await stat(s.analysisRoot)).isDirectory()).toBe(true);expect(s.createWorkspace().key).not.toBe(s.createWorkspace().key);});
+it('removes only workspace',async()=>{const w=s.createWorkspace();await mkdir(w.output,{recursive:true});await writeFile(path.join(w.output,'analysis.json'),'{}');await s.removeWorkspace(w.output);await expect(stat(w.output)).rejects.toMatchObject({code:'ENOENT'});});
+it('rejects removal outside workspace',async()=>{await expect(s.removeWorkspace(root)).rejects.toThrow('Invalid analysis workspace');await expect(s.removeWorkspace(s.analysisRoot)).rejects.toThrow();});
+it('resolves allowed artifacts',()=>{const w=s.createWorkspace();for(const name of s.artifacts)expect(s.resolveArtifact('COMPLETED',w.key+'/mask.tif',name)).toBe(path.join(w.output,name));});
+it('rejects invalid status, name and URI',()=>{const uri=s.createWorkspace().key+'/mask.tif';expect(()=>s.resolveArtifact('FAILED',uri,'mask.tif')).toThrow();expect(()=>s.resolveArtifact('COMPLETED',uri,'../secret')).toThrow();expect(()=>s.resolveArtifact('COMPLETED','../mask.tif','mask.tif')).toThrow();});
