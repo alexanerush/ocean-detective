@@ -86,3 +86,5 @@ results/validation_multispectral_error.png
 /private-analyses/
 
 .env.docker
+
+/results/docker-inference/
