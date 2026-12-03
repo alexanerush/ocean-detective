@@ -1,3 +1,4 @@
+import { requestContext } from '../infrastructure/context/requestContext';
 import type { RequestHandler } from 'express';
 import { randomUUID } from 'node:crypto';
 import { logger } from '../infrastructure/logging/logger';
@@ -41,5 +42,5 @@ export const requestLog: RequestHandler = (req, res, next) => {
     }
   });
 
-  next();
+  requestContext.run({ correlationId }, () => next());
 };

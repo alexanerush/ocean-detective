@@ -1,3 +1,5 @@
+import { requestInference } from '../../infrastructure/messaging/inferenceClient';
+import { currentCorrelationId } from '../../infrastructure/context/requestContext';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFile } from 'node:fs/promises';
@@ -19,7 +21,13 @@ export async function executeInference(
   outputPath: string
 ): Promise<InferenceSummary> {
   try {
-    await execute(
+    if (process.env.RABBITMQ_URL) {
+      await requestInference(
+        path.basename(inputPath),
+        path.basename(outputPath),
+        currentCorrelationId()
+      );
+    } else await execute(
       env.python,
       [
         path.join(

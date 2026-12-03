@@ -26,6 +26,8 @@ RUN groupadd -g 10001 ocean \
     && mkdir -p /app/ml/models \
     && chown -R ocean:ocean /app
 
+COPY ml/service/worker.py /app/worker.py
+
 USER ocean
 
-CMD ["python", "-c", "import sklearn, rasterio, pika; print('ML runtime ready')"]
+CMD ["python", "/app/worker.py"]

@@ -1,0 +1,17 @@
+services:
+  ml-worker:
+    build:
+      context: .
+      dockerfile: ml/service/Dockerfile
+    image: ocean-detective-ml:local
+    restart: unless-stopped
+    environment:
+      RABBITMQ_USER: ${RABBITMQ_USER:?required}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?required}
+    volumes:
+      - ./ml/models:/app/ml/models:ro
+      - ./private-uploads:/app/uploads:ro
+      - ./private-analyses:/app/analyses
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
