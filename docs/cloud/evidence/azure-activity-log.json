@@ -1,0 +1,502 @@
+[
+  {
+    "operation": "Microsoft.Compute/virtualMachines/restart/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T12:33:55.7347798Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/restart/action",
+    "status": "Accepted",
+    "time": "2026-12-04T12:33:16.6915105Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/restart/action",
+    "status": "Started",
+    "time": "2026-12-04T12:33:16.4258812Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T12:26:52.692076Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Accepted",
+    "time": "2026-12-04T12:22:30.8349973Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Started",
+    "time": "2026-12-04T12:22:29.5536461Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T12:13:52.5619083Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Accepted",
+    "time": "2026-12-04T12:13:41.0590955Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Started",
+    "time": "2026-12-04T12:13:40.8715921Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T12:10:34.0453473Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write",
+    "status": "Started",
+    "time": "2026-12-04T12:10:33.2484806Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T02:04:42.9046746Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:55:04.2495613Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:55:02.8433021Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleDefinitions/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:55:00.1384937Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleDefinitions/write",
+    "status": "Started",
+    "time": "2026-12-04T01:54:57.6541296Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:54:52.7825601Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials/write",
+    "status": "Started",
+    "time": "2026-12-04T01:54:52.048195Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:54:44.0334117Z"
+  },
+  {
+    "operation": "Microsoft.ManagedIdentity/userAssignedIdentities/write",
+    "status": "Started",
+    "time": "2026-12-04T01:54:41.8458944Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/delete",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:26:02.0255242Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/delete",
+    "status": "Started",
+    "time": "2026-12-04T01:25:59.8380181Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:25:55.6344546Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:25:53.6032174Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:25:50.8289931Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:25:47.0008789Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:25:43.9570017Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:25:41.4257472Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:25:38.5458972Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:25:35.3271514Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:25:32.6631073Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:25:29.9756201Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:20:15.1873037Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:20:13.6248033Z"
+  },
+  {
+    "operation": "Microsoft.KeyVault/vaults/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:14:52.1801639Z"
+  },
+  {
+    "operation": "Microsoft.KeyVault/vaults/write",
+    "status": "Started",
+    "time": "2026-12-04T01:14:51.9926682Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:14:44.0023021Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:14:27.049298Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:14:25.79227Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:14:13.8469139Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:13:43.6637023Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/databases/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:13:35.4635081Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write",
+    "status": "Accepted",
+    "time": "2026-12-04T01:13:25.3500924Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/databases/write",
+    "status": "Accepted",
+    "time": "2026-12-04T01:13:25.200233Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/databases/write",
+    "status": "Started",
+    "time": "2026-12-04T01:13:24.9033494Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/firewallRules/write",
+    "status": "Started",
+    "time": "2026-12-04T01:13:24.8969683Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:13:23.645927Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:13:13.2838079Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:12:43.1367807Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/read",
+    "status": "Running",
+    "time": "2026-12-04T01:12:14.0326899Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:12:12.7227725Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:11:42.4872085Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/read",
+    "status": "Running",
+    "time": "2026-12-04T01:11:13.6237854Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:11:12.1528537Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:10:41.7390044Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/read",
+    "status": "Running",
+    "time": "2026-12-04T01:10:13.0687014Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:10:11.4173952Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:09:40.981398Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/read",
+    "status": "Running",
+    "time": "2026-12-04T01:09:12.3801315Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:09:10.6018374Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:08:40.1982075Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/write",
+    "status": "Accepted",
+    "time": "2026-12-04T01:08:11.7235192Z"
+  },
+  {
+    "operation": "Microsoft.DBforPostgreSQL/flexibleServers/write",
+    "status": "Started",
+    "time": "2026-12-04T01:08:11.0828136Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:08:09.8964991Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/write",
+    "status": "Accepted",
+    "time": "2026-12-04T01:08:09.4141766Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:08:09.3673012Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:08:08.5235468Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/validate/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:08:08.1397469Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/validate/action",
+    "status": "Started",
+    "time": "2026-12-04T01:08:07.5772362Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/whatIf/action",
+    "status": "Accepted",
+    "time": "2026-12-04T01:07:34.2805709Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/whatIf/action",
+    "status": "Started",
+    "time": "2026-12-04T01:07:34.0305603Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/validate/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:07:27.2262701Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/validate/action",
+    "status": "Started",
+    "time": "2026-12-04T01:07:26.6637666Z"
+  },
+  {
+    "operation": "Microsoft.KeyVault/vaults/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:07:18.0709504Z"
+  },
+  {
+    "operation": "Microsoft.KeyVault/vaults/write",
+    "status": "Started",
+    "time": "2026-12-04T01:07:17.8678312Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T01:04:20.7067076Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T01:04:18.3785926Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:55:20.366526Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Accepted",
+    "time": "2026-12-04T00:55:08.9941003Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Started",
+    "time": "2026-12-04T00:55:08.8534712Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:53:43.392968Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Accepted",
+    "time": "2026-12-04T00:53:32.3635622Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/runCommand/action",
+    "status": "Started",
+    "time": "2026-12-04T00:53:32.0354406Z"
+  },
+  {
+    "operation": "Microsoft.Compute/disks/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:53:23.2113283Z"
+  },
+  {
+    "operation": "Microsoft.KeyVault/vaults/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:53:07.4232385Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:44:07.7714385Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:52.6357754Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:52.2547543Z"
+  },
+  {
+    "operation": "Microsoft.Compute/virtualMachines/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:52.1127692Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:51.871226Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:51.6211584Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T00:43:49.0829041Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T00:43:49.0118363Z"
+  },
+  {
+    "operation": "Microsoft.Authorization/roleAssignments/write",
+    "status": "Started",
+    "time": "2026-12-04T00:43:49.0117661Z"
+  },
+  {
+    "operation": "Microsoft.Resources/deployments/operationStatuses/read",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:37.3169842Z"
+  },
+  {
+    "operation": "Microsoft.Resourcehealth/healthevent/Resolved/action",
+    "status": "Resolved",
+    "time": "2026-12-04T00:43:34.194Z"
+  },
+  {
+    "operation": "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:30.2149688Z"
+  },
+  {
+    "operation": "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+    "status": "Succeeded",
+    "time": "2026-12-04T00:43:30.1648513Z"
+  },
+  {
+    "operation": "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+    "status": "Started",
+    "time": "2026-12-04T00:43:29.9805918Z"
+  },
+  {
+    "operation": "Microsoft.Storage/storageAccounts/blobServices/containers/write",
+    "status": "Started",
+    "time": "2026-12-04T00:43:29.9460538Z"
+  }
+]

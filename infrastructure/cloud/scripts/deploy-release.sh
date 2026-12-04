@@ -12,9 +12,9 @@ trap 'rm -rf "$WORK"' EXIT
 export COMPOSE_PROGRESS=plain
 dc() { docker compose --env-file .env.cloud -f compose.cloud.yaml "$@"; }
 health() {
-  curl -fsS --retry 12 --retry-delay 3 --retry-all-errors --max-time 10 http://127.0.0.1:8081/api/health | jq -e '.status == "ok" and .database == "connected"' >/dev/null
-  curl -fsS --max-time 15 http://127.0.0.1:8081/ >/dev/null
-  curl -fsS --max-time 20 https://ocean-detective-24awpj42egjcu.swedencentral.cloudapp.azure.com/api/health | jq -e '.status == "ok" and .database == "connected"' >/dev/null
+  curl -fsS --retry 12 --retry-delay 3 --retry-all-errors --max-time 10 http://127.0.0.1:8081/api/health | jq -e '.status == "ok" and .database == "connected"' >/dev/null || return 1
+  curl -fsS --max-time 15 http://127.0.0.1:8081/ >/dev/null || return 1
+  curl -fsS --max-time 20 https://ocean-detective-24awpj42egjcu.swedencentral.cloudapp.azure.com/api/health | jq -e '.status == "ok" and .database == "connected"' >/dev/null || return 1
 }
 health
 # Public repository, exact commit; never download secrets or user data.
@@ -41,11 +41,17 @@ rollback() {
   trap - ERR
   set +e
   echo 'DEPLOYMENT FAILED; restoring previous release'
-  docker tag "$API_OLD" ocean-detective-api:local
-  docker tag "$ML_OLD" ocean-detective-ml:local
-  rsync -a --delete "$WORK/frontend-old/" frontend/dist/
-  dc up -d --no-build --no-deps --force-recreate --wait --wait-timeout 180 ml-worker api gateway </dev/null
-  if health; then echo ROLLBACK_OK; else echo ROLLBACK_FAILED; fi
+
+  if docker tag "$API_OLD" ocean-detective-api:local &&
+     docker tag "$ML_OLD" ocean-detective-ml:local &&
+     rsync -a --delete "$WORK/frontend-old/" frontend/dist/ &&
+     dc up -d --no-build --no-deps --force-recreate --wait --wait-timeout 180 ml-worker api gateway </dev/null &&
+     health; then
+    echo ROLLBACK_OK
+  else
+    echo ROLLBACK_FAILED
+  fi
+
   exit 1
 }
 trap rollback ERR
@@ -54,6 +60,7 @@ docker tag "ocean-detective-ml:sha-$SHA" ocean-detective-ml:local
 rsync -a --delete "$SRC/frontend/dist/" frontend/dist/
 dc up -d --no-build --no-deps --force-recreate --wait --wait-timeout 180 ml-worker api gateway </dev/null
 health
+printf '%s\n' "$SHA" > .deployed-commit.tmp
+mv -f .deployed-commit.tmp .deployed-commit
 trap - ERR
-printf '%s\n' "$SHA" > .deployed-commit
 printf 'DEPLOY_OK:%s\n' "$SHA"
