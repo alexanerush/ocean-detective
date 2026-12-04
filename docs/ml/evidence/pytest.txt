@@ -3,21 +3,26 @@ platform linux -- Python 3.11.18, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/p
 cachedir: .pytest_cache
 rootdir: /workspace
 plugins: anyio-4.16.0, cov-6.1.1
-collecting ... collected 13 items
+collecting ... collected 18 items
 
-ml/tests/test_inference.py::test_inference[False] PASSED                 [  7%]
-ml/tests/test_inference.py::test_inference[True] PASSED                  [ 15%]
-ml/tests/test_inference.py::test_wrong_band_count[1] PASSED              [ 23%]
-ml/tests/test_inference.py::test_wrong_band_count[3] PASSED              [ 30%]
-ml/tests/test_inference.py::test_wrong_band_count[10] PASSED             [ 38%]
-ml/tests/test_inference.py::test_wrong_band_count[12] PASSED             [ 46%]
-ml/tests/test_inference.py::test_missing_crs PASSED                      [ 53%]
-ml/tests/test_inference.py::test_oversized PASSED                        [ 61%]
-ml/tests/test_inference.py::test_confirmation_required PASSED            [ 69%]
-ml/tests/test_inference.py::test_empty_raster PASSED                     [ 76%]
-ml/tests/test_inference.py::test_incompatible_model PASSED               [ 84%]
-ml/tests/test_inference.py::test_multiple_windows PASSED                 [ 92%]
-ml/tests/test_inference.py::test_output_collision PASSED                 [100%]
+ml/tests/test_inference.py::test_inference[False] PASSED                 [  5%]
+ml/tests/test_inference.py::test_inference[True] PASSED                  [ 11%]
+ml/tests/test_inference.py::test_wrong_band_count[1] PASSED              [ 16%]
+ml/tests/test_inference.py::test_wrong_band_count[3] PASSED              [ 22%]
+ml/tests/test_inference.py::test_wrong_band_count[10] PASSED             [ 27%]
+ml/tests/test_inference.py::test_wrong_band_count[12] PASSED             [ 33%]
+ml/tests/test_inference.py::test_missing_crs PASSED                      [ 38%]
+ml/tests/test_inference.py::test_oversized PASSED                        [ 44%]
+ml/tests/test_inference.py::test_confirmation_required PASSED            [ 50%]
+ml/tests/test_inference.py::test_empty_raster PASSED                     [ 55%]
+ml/tests/test_inference.py::test_incompatible_model PASSED               [ 61%]
+ml/tests/test_inference.py::test_multiple_windows PASSED                 [ 66%]
+ml/tests/test_inference.py::test_output_collision PASSED                 [ 72%]
+ml/tests/test_training_utils.py::test_sample_reproducible_and_capped PASSED [ 77%]
+ml/tests/test_training_utils.py::test_rare_class PASSED                  [ 83%]
+ml/tests/test_worker.py::test_success PASSED                             [ 88%]
+ml/tests/test_worker.py::test_invalid PASSED                             [ 94%]
+ml/tests/test_worker.py::test_failure PASSED                             [100%]
 
 =============================== warnings summary ===============================
 ../usr/local/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:64
@@ -46,6 +51,14 @@ ml/tests/test_inference.py::test_output_collision PASSED                 [100%]
   /usr/local/lib/python3.11/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
     ParserElement.enablePackrat()
 
+../usr/local/lib/python3.11/site-packages/mlflow/utils/pydantic_utils.py:33
+  /usr/local/lib/python3.11/site-packages/mlflow/utils/pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://pydantic.dev/docs/validation/2.14/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+    return pydantic_model_validator(mode=mode)(func)
+
+../usr/local/lib/python3.11/site-packages/mlflow/gateway/config.py:454
+  /usr/local/lib/python3.11/site-packages/mlflow/gateway/config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class Route(ConfigModel):
+
 ml/tests/test_inference.py: 13 warnings
   /usr/local/lib/python3.11/site-packages/rasterio/transform.py:178: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
     return Affine.translation(west, north) * Affine.scale(xsize, -ysize)
@@ -57,9 +70,10 @@ _______________ coverage: platform linux, python 3.11.18-final-0 _______________
 Name                               Stmts   Miss Branch BrPart  Cover   Missing
 ------------------------------------------------------------------------------
 ml/scripts/predict_multiclass.py      83      8     28      2    91%   28, 85-91
+ml/service/worker.py                  54     18     10      1    67%   84-121, 124
 ------------------------------------------------------------------------------
-TOTAL                                 83      8     28      2    91%
+TOTAL                                137     26     38      3    82%
 Coverage HTML written to dir results/ml-milestone/coverage
 Coverage XML written to file docs/ml/evidence/coverage.xml
-Required test coverage of 70% reached. Total coverage: 90.99%
-======================= 13 passed, 27 warnings in 6.29s ========================
+Required test coverage of 70% reached. Total coverage: 82.29%
+======================= 18 passed, 29 warnings in 9.57s ========================

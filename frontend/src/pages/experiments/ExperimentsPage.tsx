@@ -9,6 +9,7 @@ import { BarChart } from '../../shared/ui/BarChart';
 import { ResultImage } from '../../shared/ui/ResultImage';
 import { resultsUrl } from '../../shared/api/resultsUrl';
 import '../analysis/analytics.css';
+import { multiclassEvidence as evidence } from './multiclassEvidence';
 const metrics = [
   'precision',
   'recall',
@@ -45,6 +46,14 @@ export default function ExperimentsPage() {
         Binary marine debris classification on the MARIDA validation split, not final
         multiclass inference.
       </p>
+      <Panel title="Multiclass model evaluation — MARIDA">
+        <p>Offline held-out test results for the selected production Random Forest (15 classes, {evidence.test.pixels.toLocaleString()} annotated pixels). Not a live accuracy estimate.</p>
+        <BarChart title="Validation Macro F1" max={1} items={Object.entries(evidence.selection.validation_macro_f1).map(([label, value]) => ({label, value}))} />
+        <dl className="od-metrics">
+          {Object.entries({Accuracy: evidence.test.accuracy, 'Macro F1': evidence.test.macroF1, 'Weighted F1': evidence.test.weightedF1, 'Debris precision': evidence.test.debris.precision, 'Debris recall': evidence.test.debris.recall, 'Debris F1': evidence.test.debris['f1-score']}).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{(value*100).toFixed(2)}%</dd></div>)}
+        </dl>
+        <p>Selected: {evidence.selection.selected}. Model SHA256: <code style={{overflowWrap:'anywhere'}}>{evidence.sha256}</code></p>
+      </Panel>
       {error ? (
         <Panel>
           <p role="alert" className="od-analytics-error">

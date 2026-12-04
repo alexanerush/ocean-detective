@@ -27,6 +27,10 @@ for f in compose.cloud.yaml infrastructure/nginx/default.conf; do
   cmp "$ROOT/$f" "$SRC/$f" || { echo "Infrastructure drift: $f; deploy configuration separately"; exit 1; }
 done
 diff -qr "$ROOT/backend/migrations" "$SRC/backend/migrations" >/dev/null || { echo 'Database migration changes require separate deployment'; exit 1; }
+# Verify the evaluated model before switching releases.
+if [[ -f "$SRC/docs/ml/evidence/model.sha256" ]]; then
+  (cd "$ROOT" && sha256sum -c "$SRC/docs/ml/evidence/model.sha256")
+fi
 # Build before touching the running services.
 docker build -t "ocean-detective-api:sha-$SHA" -f "$SRC/backend/Dockerfile" "$SRC" >"$WORK/api-build.log" 2>&1 || { tail -30 "$WORK/api-build.log"; exit 1; }
 docker build -t "ocean-detective-ml:sha-$SHA" -f "$SRC/ml/service/Dockerfile" "$SRC" >"$WORK/ml-build.log" 2>&1 || { tail -30 "$WORK/ml-build.log"; exit 1; }

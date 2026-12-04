@@ -23,6 +23,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        if: ${{ hashFiles('ml/tests/test_inference.py') != '' }}
+        with:
+          python-version: '3.11'
+      - name: ML quality gate
+        if: ${{ hashFiles('ml/tests/test_inference.py') != '' }}
+        run: |
+          pip install -r ml/requirements.experiments.txt
+          python -m pytest ml/tests --cov=ml.scripts.predict_multiclass --cov=ml.service.worker --cov-branch --cov-fail-under=70
       - name: Backend quality
         working-directory: backend
         run: npm ci && npm run quality && npm audit --omit=dev --audit-level=high

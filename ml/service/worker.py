@@ -39,7 +39,7 @@ def handle(channel, method, properties, body):
         source = Path("/app/uploads") / image
         output = Path("/app/analyses") / workspace
 
-        log("Inference started", cid, workspace=workspace)
+        log("Inference started", cid, workspace=workspace, image=image, expectedBands=11)
 
         subprocess.run(
             [
@@ -55,8 +55,13 @@ def handle(channel, method, properties, body):
             stderr=subprocess.DEVNULL
         )
 
+        summary = json.loads((output / "analysis.json").read_text())
         result = {"ok": True}
-        log("Inference completed", cid, workspace=workspace)
+        log("Inference completed", cid, workspace=workspace,
+            width=summary["width"], height=summary["height"],
+            validPixels=summary["valid_pixels"],
+            processingSeconds=summary["processing_seconds"],
+            classCounts={str(c["class_id"]): c["pixel_count"] for c in summary["classes"]})
 
     except Exception as error:
         result = {"ok": False}
