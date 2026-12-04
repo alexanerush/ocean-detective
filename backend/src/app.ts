@@ -16,6 +16,11 @@ import { errorHandler,HttpError } from './middleware/errors';
 import { projectRoot } from './services/research';
 import { api } from './routes/api';
 export const app=express();
+
+if (process.env.TRUST_PROXY_HOPS === '2') {
+  app.set('trust proxy', 2);
+}
+
 app.disable('x-powered-by');app.use(requestLog);
 app.get('/metrics', exposeMetrics);
 app.use(collectMetrics);app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:env.corsOrigin,credentials:true}));app.use(cookieParser());app.use(express.json({limit:'1mb'}));

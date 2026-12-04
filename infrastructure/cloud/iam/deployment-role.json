@@ -1,0 +1,16 @@
+{
+  "Name": "Ocean Detective VM Deployment",
+  "IsCustom": true,
+  "Description": "Deploy application to the Ocean Detective VM",
+  "Actions": [
+    "Microsoft.Compute/virtualMachines/read",
+    "Microsoft.Compute/virtualMachines/instanceView/read",
+    "Microsoft.Compute/virtualMachines/runCommand/action"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/a6d0ac4a-5420-407b-92ed-87147296e528/resourceGroups/rg-ocean-detective"
+  ]
+}

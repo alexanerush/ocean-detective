@@ -88,3 +88,7 @@ results/validation_multispectral_error.png
 .env.docker
 
 /results/docker-inference/
+
+.env.cloud
+.env.cloud.*
+.postgres-parameters.*

@@ -1,0 +1,3 @@
+ocean-detective-24awpj42egjcu.swedencentral.cloudapp.azure.com {
+    reverse_proxy 127.0.0.1:8081
+}

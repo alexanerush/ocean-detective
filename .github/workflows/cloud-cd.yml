@@ -1,0 +1,61 @@
+name: Cloud CI and Deployment
+on:
+  push:
+    branches: [cloud-milestone]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'ml/**'
+      - '.github/workflows/cloud-cd.yml'
+      - 'infrastructure/cloud/scripts/deploy-release.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ocean-cloud-production
+  cancel-in-progress: false
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Backend quality
+        working-directory: backend
+        run: npm ci && npm run quality && npm audit --omit=dev --audit-level=high
+      - name: Frontend production build
+        working-directory: frontend
+        run: npm ci && VITE_API_URL=/api npm run build
+  deploy:
+    needs: quality
+    if: github.ref == 'refs/heads/cloud-milestone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: cloud-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy exact commit with rollback
+        env:
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          VM: ${{ vars.AZURE_VM_NAME }}
+        run: |
+          set -euo pipefail
+          # Pass the reviewed script directly, with the exact commit as argument.
+          { printf '#!/usr/bin/env bash\nset -- %s\n' "$GITHUB_SHA"; cat infrastructure/cloud/scripts/deploy-release.sh; } > /tmp/deploy.sh
+          az vm run-command invoke -g "$RG" -n "$VM" --command-id RunShellScript --scripts @/tmp/deploy.sh -o json > /tmp/result.json
+          jq -r '.value[].message' /tmp/result.json
+          jq -e --arg marker "DEPLOY_OK:$GITHUB_SHA" '[.value[].message | split("\n")[] | select(. == $marker)] | length == 1' /tmp/result.json
+      - name: Public verification
+        run: |
+          curl -fsS --max-time 30 https://ocean-detective-24awpj42egjcu.swedencentral.cloudapp.azure.com/api/health | jq -e '.status == "ok" and .database == "connected"'
