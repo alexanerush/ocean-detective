@@ -1,0 +1,80 @@
+name: Machine Learning CI
+
+on:
+  push:
+    branches:
+      - ml-milestone
+      - cloud-milestone
+    paths:
+      - 'ml/**'
+      - 'docs/ml/**'
+      - '.github/workflows/ml-ci.yml'
+  pull_request:
+    paths:
+      - 'ml/**'
+      - '.github/workflows/ml-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ml-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: ml/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r ml/requirements.experiments.txt
+          pip check
+
+      - name: Compile Python sources
+        run: python -m compileall -q ml
+
+      - name: Tests and coverage
+        run: |
+          python -m pytest ml/tests -v \
+            --cov=ml.scripts.predict_multiclass \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --cov-report=html:coverage-html \
+            --cov-fail-under=70
+
+      - name: Upload coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-coverage
+          path: |
+            coverage.xml
+            coverage-html/
+
+  ml-container:
+    needs: ml-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build production ML image
+        run: |
+          docker build \
+            -f ml/service/Dockerfile \
+            -t ocean-ml:${GITHUB_SHA} .
+
+      - name: Verify runtime dependencies
+        run: |
+          docker run --rm \
+            ocean-ml:${GITHUB_SHA} \
+            python -c "import sklearn, rasterio, joblib, pika; print('ML runtime OK')"

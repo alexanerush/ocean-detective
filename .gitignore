@@ -92,3 +92,11 @@ results/validation_multispectral_error.png
 .env.cloud
 .env.cloud.*
 .postgres-parameters.*
+
+# Machine learning experiment outputs
+.coverage
+.pytest_cache/
+__pycache__/
+*.pyc
+*.joblib
+/results/ml-milestone/
